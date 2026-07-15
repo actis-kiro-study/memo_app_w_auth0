@@ -43,7 +43,7 @@ gem "image_processing", "~> 1.2"
 # Auth0 authentication via OmniAuth
 gem "omniauth", "~> 2.1"
 gem "omniauth-auth0", "~> 3.1"
-gem "omniauth-rails_csrf_protection", "~> 1.0"
+gem "omniauth-rails_csrf_protection", "~> 2.0"
 
 # Environment variables
 gem "dotenv-rails", groups: [:development, :test]
