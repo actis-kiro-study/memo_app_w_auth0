@@ -1,0 +1,34 @@
+<%= form_with(model: memo, class: "needs-validation", data: { testid: "memo-form" }) do |form| %>
+  <% if memo.errors.any? %>
+    <div class="alert alert-danger" data-testid="form-errors">
+      <h6><%= memo.errors.count %>件のエラーがあります:</h6>
+      <ul class="mb-0">
+        <% memo.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :content, "メモ内容", class: "form-label" %>
+    <%= form.text_area :content, class: "form-control", rows: 6, required: true, placeholder: "メモの内容を入力してください...", data: { testid: "memo-content-input" } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :due_date, "期限（オプション）", class: "form-label" %>
+    <%= form.date_field :due_date, class: "form-control", data: { testid: "memo-due-date-input" } %>
+  </div>
+
+  <% if memo.persisted? %>
+    <div class="mb-3">
+      <%= form.label :status, "状態", class: "form-label" %>
+      <%= form.select :status, Memo.statuses.keys.map { |s| [s == "active" ? "継続" : "完了", s] }, {}, class: "form-select", data: { testid: "memo-status-select" } %>
+    </div>
+  <% end %>
+
+  <div class="d-flex gap-2">
+    <%= form.submit memo.persisted? ? "更新する" : "作成する", class: "btn btn-primary", data: { testid: "memo-submit-button" } %>
+    <%= link_to "キャンセル", memos_path, class: "btn btn-outline-secondary", data: { testid: "memo-cancel-button" } %>
+  </div>
+<% end %>

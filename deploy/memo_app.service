@@ -1,0 +1,30 @@
+[Unit]
+Description=Memo App (Rails 8 + Auth0)
+After=network.target
+
+[Service]
+Type=simple
+User=ta_kondoh
+Group=ta_kondoh
+WorkingDirectory=/home/ta_kondoh/kiro_dev/memo_app_w_auth0
+
+# rbenv環境設定
+Environment=PATH=/home/ta_kondoh/.rbenv/shims:/home/ta_kondoh/.rbenv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=RBENV_ROOT=/home/ta_kondoh/.rbenv
+Environment=RAILS_ENV=production
+Environment=RAILS_LOG_TO_STDOUT=1
+
+# .envファイルから環境変数を読み込む
+EnvironmentFile=/home/ta_kondoh/kiro_dev/memo_app_w_auth0/.env
+
+ExecStart=/home/ta_kondoh/.rbenv/shims/bundle exec rails server -b 0.0.0.0 -p 4006
+ExecStop=/bin/kill -SIGTERM $MAINPID
+
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=memo_app
+
+[Install]
+WantedBy=multi-user.target

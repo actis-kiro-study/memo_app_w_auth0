@@ -1,0 +1,17 @@
+/* メモアプリ カスタムスタイル */
+
+/* メモカード */
+.memo-card {
+  height: 150px;
+  transition: box-shadow 0.2s;
+}
+
+.memo-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 期限超過カード - 赤枠線 */
+.memo-card-overdue {
+  border-color: #dc3545 !important;
+  border-width: 2px !important;
+}

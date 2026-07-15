@@ -1,0 +1,20 @@
+ja:
+  date:
+    formats:
+      short: "%m/%d"
+      default: "%Y-%m-%d"
+  activerecord:
+    models:
+      memo: メモ
+      user: ユーザー
+    attributes:
+      memo:
+        content: メモ内容
+        due_date: 期限
+        status: 状態
+    errors:
+      models:
+        memo:
+          attributes:
+            content:
+              blank: を入力してください
